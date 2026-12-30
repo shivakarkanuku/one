@@ -140,7 +140,8 @@ const themeToggle=document.getElementById("themeToggle");
 const savedTheme=localStorage.getItem("nexusshop-theme");
 const initialTheme=savedTheme||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 function applyTheme(theme){document.documentElement.dataset.theme=theme;const dark=theme==="dark";themeToggle.innerHTML='<i class="fa-solid '+(dark?"fa-sun":"fa-moon")+'"></i>';themeToggle.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");themeToggle.title=dark?"Switch to light theme":"Switch to dark theme";document.querySelector('meta[name="theme-color"]').content=dark?"#11151b":"#f7f6f2";}
-applyTheme(initialTheme);\nupdateCartCount();
+applyTheme(initialTheme);
+updateCartCount();
 themeToggle.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(next);localStorage.setItem("nexusshop-theme",next);});
 document.getElementById("year").textContent=new Date().getFullYear();renderCategories();renderProducts();
 </script>
